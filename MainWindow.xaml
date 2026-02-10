@@ -1,0 +1,68 @@
+<Window x:Class="GitLabPipelineMonitor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="GitLab Pipeline Monitor"
+        Height="650"
+        Width="1000"
+        Background="{StaticResource BgBrush}"
+        Foreground="{StaticResource FgBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBox Grid.Row="0"
+                 Margin="6"
+                 Height="30"
+                 FontSize="14"
+                 TextChanged="Filter_TextChanged"
+                 ToolTip="Filter projects"/>
+
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding ProjectsView}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  GridLinesVisibility="None"
+                  MouseDoubleClick="Row_DoubleClick">
+
+            <DataGrid.GroupStyle>
+                <GroupStyle>
+                    <GroupStyle.HeaderTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Margin="6"/>
+                        </DataTemplate>
+                    </GroupStyle.HeaderTemplate>
+                </GroupStyle>
+            </DataGrid.GroupStyle>
+
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Status" Width="60">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Ellipse Width="16"
+                                     Height="16"
+                                     Fill="{Binding StatusBrush}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Header="Project"
+                                    Binding="{Binding ProjectName}"
+                                    Width="*"/>
+
+                <DataGridTextColumn Header="Branch"
+                                    Binding="{Binding Branch}"
+                                    Width="120"/>
+
+                <DataGridTextColumn Header="Pipeline"
+                                    Binding="{Binding PipelineId}"
+                                    Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
